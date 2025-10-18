@@ -14,6 +14,7 @@ import io # for suppressing output on watchdog
 from modules.log import *
 
 # Global Variables
+tool_library_enabled = config.getboolean('toolLibrary', 'enabled', fallback=False)
 trap_list = ("cmd","cmd?","bannode",) # base commands
 help_message = "Bot CMD?:"
 asyncLoop = asyncio.new_event_loop()
@@ -280,6 +281,12 @@ if checklist_enabled:
     from modules.checklist import * # from the spudgunman/meshing-around repo
     trap_list = trap_list + trap_list_checklist # items checkin, checkout, checklist, purgein, purgeout
     help_message = help_message + ", checkin, checkout"
+
+# Tool Library Configuration
+if tool_library_enabled:
+    from modules.tool_library import *
+    trap_list = trap_list + ("tooladd", "toollist", "toolrequest", "toolapprove", "tooldeny", "toolborrow", "toolreturn")
+    help_message = help_message + ", toollist, tooladd"
 
 # Radio Monitor Configuration
 if radio_detection_enabled:

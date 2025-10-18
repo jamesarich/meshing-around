@@ -13,6 +13,7 @@ import time # for sleep, get some when you can :)
 import random
 from modules.log import *
 from modules.system import *
+from modules.tool_library import process_tool_command, tool_library_enabled
 
 # list of commands to remove from the default list for DM only
 restrictedCommands = ["blackjack", "videopoker", "dopewars", "lemonstand", "golfsim", "mastermind", "hangman", "hamtest", "tictactoe", "quiz", "q:", "survey", "s:"]
@@ -107,6 +108,13 @@ def auto_response(message, snr, rssi, hop, pkiStatus, message_from_id, channel_n
     "wxalert": lambda: handle_wxalert(message_from_id, deviceID, message),
     "x:": lambda: handleShellCmd(message, message_from_id, channel_number, isDM, deviceID),
     "wxc": lambda: handle_wxc(message_from_id, deviceID, 'wxc'),
+    "tooladd": lambda: process_tool_command(message, message_from_id),
+    "toollist": lambda: process_tool_command(message, message_from_id),
+    "toolrequest": lambda: process_tool_command(message, message_from_id),
+    "toolapprove": lambda: process_tool_command(message, message_from_id),
+    "tooldeny": lambda: process_tool_command(message, message_from_id),
+    "toolborrow": lambda: process_tool_command(message, message_from_id),
+    "toolreturn": lambda: process_tool_command(message, message_from_id),
     "📍": lambda: handle_whoami(message_from_id, deviceID, hop, snr, rssi, pkiStatus),
     "🔔": lambda: handle_alertBell(message_from_id, deviceID, message),
     "🐝": lambda: read_file("bee.txt", True),
@@ -1804,6 +1812,9 @@ async def start_rx():
     
     if checklist_enabled:
         logger.debug("System: CheckList Module Enabled")
+
+    if tool_library_enabled:
+        logger.debug("System: Tool Library Module Enabled")
     
     if ignoreChannels:
         logger.debug(f"System: Ignoring Channels: {ignoreChannels}")
